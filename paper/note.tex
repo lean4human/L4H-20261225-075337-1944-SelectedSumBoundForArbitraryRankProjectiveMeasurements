@@ -1,0 +1,264 @@
+% Mathesis LaTeX template for research papers and short notes.
+% Shared typography: A4, 11pt, one column, 1in margins, Latin Modern,
+% and a common counter for mathematical environments.
+% Replace the upper-case placeholders and adapt the sections to the argument.
+% There is no required page count, section count or coverage table.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={A selected-sum bound for projective measurements of arbitrary rank},pdfauthor={Zijing Xu; The Omega Institute},pdfsubject={Operator inequalities for quantum measurements; CC BY 4.0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% The title states the result and the question it answers.
+\title{A selected-sum bound for\\projective measurements of arbitrary rank}
+\author{Zijing Xu
+\and The Omega Institute\\\small A project of ChronoAI Pte. Ltd., Singapore}
+\date{31 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Designolle and Farkas asked whether their largest-root bound on the
+norm of a sum of selected projections extends from rank-one
+measurements to arbitrary finite-dimensional projective measurements.
+We prove this extension, including unequal and zero outcome ranks.
+We average Schur complements of selected Gram matrices and compare
+successive resolvent traces with a polynomial recurrence. The spectral
+condition of Designolle and Farkas attains the bound. The corresponding
+Lean statement has been verified in the Lean4Human topic repository.
+\end{abstract}
+
+\section{Introduction}
+Given several projective measurements, select one outcome projection
+from each and add the selected operators. How small can the largest
+operator norm of such a sum be? Designolle and Farkas
+\cite[Theorem~9 and the paragraph following it]{df} gave a lower bound
+in terms of a canonical polynomial for rank-one measurements and asked
+for the arbitrary-rank extension. Their Appendix~D proved the bound
+for two settings, for two outcomes, and for three settings. Their harmonic reduction in Appendix~D.3 uses a trace
+estimate for one fewer setting. The proof here compares successive layers
+through scalar averages of marked Gram blocks. Each selected projection
+supplies a Gram block, weighted by its dimension.
+The result concerns the norm expression that enters the
+incompatibility bound in \cite[Eq.~(15)]{df}.
+
+\section{Main result}
+Let $k,n\ge 2$ and let $\mathcal H$ be a complex Hilbert space of
+finite dimension $d>0$. Write $P_{a|x}$ for the projection at outcome
+$a\in[n]$ and setting $x\in[k]$. For each $x$ the projections are
+mutually orthogonal and sum to $I_{\mathcal H}$. For every outcome
+string $j\in[n]^k$, set
+\[
+ S_j=\sum_{x=1}^k P_{j_x|x},
+ \qquad M=\max_{j\in[n]^k}\|S_j\|_{\mathrm{op}},
+ \qquad p_m(u)=\left(1-\frac1n\frac{d}{du}\right)^m u^n .
+\]
+The polynomial $p_k$ is the $\mu_{k,n}$ of \cite{df}.
+
+\begin{theorem}\label{thm:main}
+Let $\lambda$ be the largest real root of $p_k$. Then $M\ge\lambda$.
+If there is an integer $r>0$ with $d=nr$, every outcome projection has
+rank $r$, and $\det(uI-S_j)=p_k(u)^r$ for every $j$, then
+$\|S_j\|_{\mathrm{op}}=\lambda$ for all $j$, so $M=\lambda$.
+\end{theorem}
+
+\subsection{The reference recurrence}
+Following \cite[Appendix~D.1]{df}, the operation $p\mapsto p-p'/n$ preserves monicity and real
+nonnegative roots of a polynomial $p$ of degree $n$ with all roots
+real and nonnegative. Indeed, off the roots, the new roots solve
+$p'(u)/p(u)=n$. If the distinct roots of $p$ are $\rho_i$ with
+multiplicities $b_i$, this logarithmic derivative is
+$\sum_i b_i/(u-\rho_i)$. It decreases from $+\infty$ to $-\infty$
+between consecutive roots and from $+\infty$ to $0$ to the right of
+the largest root. The remaining roots are the old roots with each
+multiplicity reduced by one, as is seen by factoring at each $\rho_i$.
+These roots account for the whole degree. Thus the largest root grows
+strictly at each step. Since $p_1(u)=u^{n-1}(u-1)$, we have
+$\lambda>1$ and $p_m(\lambda)>0$ for $0\le m<k$.
+
+Define the monic degree-$m$ polynomial
+\[
+ q_m(v)=\sum_{i=0}^{\min(m,n)}
+        \binom{m}{i}\left(-\frac1n\right)^i
+        n(n-1)\cdots(n-i+1)(v+1)^{m-i},
+\]
+where the product at $i=0$ is $1$. Expanding the differential
+operator gives $q_m(v)=(v+1)^{m-n}p_m(v+1)$ for $v>-1$. Differentiating
+the finite sum gives $q_{m+1}'=(m+1)q_m$. This follows coefficientwise
+from $(m+1-i)\binom{m+1}{i}=(m+1)\binom{m}{i}$, with the constant term
+of $q_{m+1}$ contributing zero. Applying the differential recurrence
+for $p_m$ to $(v+1)^{n-m}q_m(v)$ gives
+\[
+ q_{m+1}(v)=\left(v+\frac mn\right)q_m(v)
+                   -\frac{v+1}{n}q_m'(v).
+\]
+Set $z=\lambda-1$ and $H_m=q_m'(z)/q_m(z)$ for $1\le m<k$.
+Then $q_m(z)>0$ for $m<k$, $q_k(z)=0$, and $H_1=1/z$ because
+$q_1(v)=v$. With $F_m(t)=z+m/n-(\lambda/n)t$, we obtain
+\begin{equation}\label{eq:reference}
+ F_m(H_m)=\frac{q_{m+1}(z)}{q_m(z)},\qquad
+ H_{m+1}=\frac{m+1}{F_m(H_m)}\quad(1\le m<k-1).
+\end{equation}
+The first formula also holds at $m=k-1$, where it gives
+$F_{k-1}(H_{k-1})=0$.
+
+\subsection{The marked Gram averages}
+Assume for contradiction that $M<\lambda$. For a subset $T\subseteq
+[k]$ and outcomes on $T$, let $V_T$ be the map from the orthogonal
+direct sum of the selected ranges to $\mathcal H$ that adds the
+columns of their canonical isometric inclusions. Put
+\[
+ r_T=\sum_{x\in T}\operatorname{rank}P_{j_x|x},
+ \qquad D_T=\lambda I_{r_T}-V_T^*V_T .
+\]
+Here $V_TV_T^*=\sum_{x\in T}P_{j_x|x}$. Extending the selection to
+all $k$ settings adds positive semidefinite operators, so
+$\|V_TV_T^*\|_{\mathrm{op}}\le M$. The largest eigenvalues of
+$V_TV_T^*$ and $V_T^*V_T$ agree when $V_T$ has a nonzero range,
+and both operators are zero otherwise. Thus $D_T$ is positive
+definite. For a zero-dimensional selected range its inverse and
+trace are understood as the empty operator and zero, respectively.
+
+For each $m$, average uniformly over the $m$-subsets $T$ and over their
+outcomes. Use the normalized trace mean
+\[
+ h_m=\frac nd\,\mathbb E_{|T|=m}\operatorname{Tr}(D_T^{-1}).
+\]
+At $m=1$, $D_T=zI_{r_T}$, and the uniform mean outcome rank at any
+setting is $d/n$, so $h_1=1/z$.
+
+To sample a marked configuration, choose an $(m+1)$-subset
+uniformly, choose its marked setting $x$ uniformly, and sample all
+its outcomes independently and uniformly. Equivalently, first choose
+the unmarked $m$-subset $T$ uniformly and then choose $x$ uniformly
+from its complement. Indeed the numbers of choices agree by
+$(m+1)\binom{k}{m+1}=(k-m)\binom{k}{m}$. Let $W$ denote the isometric
+inclusion of the selected range at $x$, of rank $r$, and let $V=V_T$.
+Relative to the unmarked and marked blocks,
+\[
+ D_{T\cup\{x\}}=\begin{pmatrix}D_T&-V^*W\\-W^*V&zI_r\end{pmatrix},
+ \qquad C=zI_r-W^*VD_T^{-1}V^*W .
+\]
+Block elimination gives $C>0$ and identifies $C^{-1}$ as the marked
+diagonal block of $D_{T\cup\{x\}}^{-1}$.
+
+For a fixed $T$, its fixed outcomes, and a fixed mark $x$ outside it,
+write $C_a,W_a$ for the matrices associated to the marked outcome
+$a$. Completeness gives $\sum_a W_a W_a^*=I_{\mathcal H}$ and
+$\sum_a\operatorname{rank}W_a=d$. By cyclicity of trace,
+\[
+ \sum_{a=1}^n\operatorname{Tr} C_a
+   =zd-\operatorname{Tr}(V^*VD_T^{-1})
+   =zd+r_T-\lambda \operatorname{Tr}(D_T^{-1}).
+\]
+The last equality uses $V^*V=\lambda I_{r_T}-D_T$. Average this
+identity over the unmarked data and divide by $n$ for the marked
+outcome. Since $\mathbb E r_T=md/n$, the result is
+\begin{equation}\label{eq:direct}
+ \frac nd\,\mathbb E\operatorname{Tr} C=F_m(h_m).
+\end{equation}
+For the inverse mean, instead fix the full $(m+1)$-subset and all its
+outcomes. Summing $\operatorname{Tr}C^{-1}$ over the $m+1$ possible
+marks gives $\operatorname{Tr}(D_{T\cup\{x\}}^{-1})$, as the marks
+partition its diagonal blocks. It follows that
+\begin{equation}\label{eq:inverse}
+ \frac nd\,\mathbb E\operatorname{Tr} C^{-1}
+     =\frac{h_{m+1}}{m+1}.
+\end{equation}
+
+\subsection{Comparison at the largest root}
+Give each eigenvalue of $C$ in a marked configuration the weight
+of that configuration multiplied by $n/d$. The weights sum to $1$,
+since the mean marked rank is $d/n$. A projection of rank zero
+contributes no eigenvalues. With this weighting,
+\eqref{eq:direct} is the mean of strictly positive eigenvalues,
+and \eqref{eq:inverse} is the mean of their reciprocals.
+Jensen's inequality for $s\mapsto 1/s$ gives
+\[
+ F_m(h_m)>0,\qquad
+ h_{m+1}\ge\frac{m+1}{F_m(h_m)}.
+\]
+Initially $h_1=H_1$. If $h_m\ge H_m$ and $1\le m<k-1$, then
+$F_m(h_m)\le F_m(H_m)$ because $\lambda/n>0$. Both sides are
+positive. Taking reciprocals and applying \eqref{eq:reference}
+gives $h_{m+1}\ge H_{m+1}$. Consequently
+$h_{k-1}\ge H_{k-1}$, including $k=2$ when the comparison needs no
+iteration. We reach the contradiction
+\[
+ 0<F_{k-1}(h_{k-1})\le F_{k-1}(H_{k-1})=0.
+\]
+This proves $M\ge\lambda$.
+
+Under the stated spectral condition, each $S_j$ is positive
+semidefinite and has characteristic polynomial $p_k^r$ with
+$r>0$. Its eigenvalues therefore have largest value $\lambda$,
+which is also its operator norm. This proves the equality implication.
+
+\paragraph{Formal verification.}
+The frozen Lean4Human target states the lower bound and the
+sufficient spectral condition for equality of the maximum.
+The accepted source \cite{leanproof} proves both. Its modules
+formalize the polynomial comparison, the marked Schur-complement
+trace averages, and the transfer from Gram matrices to the
+physical operator norm.
+
+\paragraph{Contributions and methods.}
+Zijing Xu used Codex through Lean4Human to develop and verify the
+arbitrary-rank lower bound. The accepted proof records the use of
+Codex (GPT-6.2-sol) to assemble the Lean argument and replay and
+audit it in parallel. This exposition was prepared using Codex
+(GPT-6) and The Omega Institute's Lean4Human workflow using the official skills
+(2.21.0). Through that workflow the project carried out the marked
+Schur-complement calculations and checked their correspondence with the
+accepted Lean theorem. The Omega Institute is a project of ChronoAI
+Pte. Ltd. in Singapore.
+Wenlin Zhang (GitHub \texttt{AlyciaBHZ}) gave separate formal proofs
+of largest-root existence and the spectral equality implication.
+The \texttt{chronoai-shining} contributor supplied a verified
+three-outcome specialization. Both contributions are documented
+in \cite{prior}.
+
+\paragraph{Responsibility.}
+Zijing Xu (GitHub \texttt{ryanhumesg}) takes responsibility for the
+paper and corrections, and authorized public release and archival
+review through Lean4Human. The original topic repository is the
+contact and correction route. Lean verifies the formal claim.
+
+\begin{thebibliography}{9}
+\bibitem{df}
+S.~Designolle and M.~Farkas,
+\emph{$k$-fold unbiased measurements and maximal incompatibility},
+arXiv:2609.20728v1 (2026), Sect.~V.A and Appendix~D.
+\url{https://arxiv.org/abs/2609.20728v1}.
+
+\bibitem{prior}
+W.~Zhang and contributors,
+\emph{Largest root and the spectral equality direction}, GitHub
+discussion in Lean4Human topic issue~\#2 (2026).
+\href{https://github.com/lean4human/L4H-20261225-075337-1944-SelectedSumBoundForArbitraryRankProjectiveMeasurements/issues/2}{Issue and linked proofs}.
+
+\bibitem{leanproof}
+Z.~Xu, \emph{Proof of the arbitrary-rank selected-sum bound}.
+Lean4Human topic PR~\#3 (2026), submitted by \texttt{ryanhumesg}.
+\href{https://github.com/lean4human/L4H-20261225-075337-1944-SelectedSumBoundForArbitraryRankProjectiveMeasurements/blob/91222f1d82b895ab7d8321f99fb3c7bddfd530ff/lean/proofs/proposition/Solution.lean}{Verified Lean source}
+and \href{https://github.com/lean4human/L4H-20261225-075337-1944-SelectedSumBoundForArbitraryRankProjectiveMeasurements/pull/3}{accepted proof PR}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Zijing Xu and The Omega Institute.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
+% Lean4Human-Zenodo-v1 {"title":"A selected-sum bound for projective measurements of arbitrary rank","abstract":"Designolle and Farkas asked whether their largest-root bound on the norm of a sum of selected projections extends from rank-one measurements to arbitrary finite-dimensional projective measurements. We prove this extension, including unequal and zero outcome ranks. We average Schur complements of selected Gram matrices and compare successive resolvent traces with a polynomial recurrence. The spectral condition of Designolle and Farkas attains the bound. The corresponding Lean statement has been verified in the Lean4Human topic repository.","authors":[{"given":"Zijing","family":"Xu","contribution":"Zijing Xu used Codex through Lean4Human to develop and verify the arbitrary-rank lower bound and is responsible for the paper and corrections."}],"project_contribution":"Through The Omega Institute research workflow, Codex carried out the marked Schur-complement calculations and checked their correspondence with the accepted Lean theorem.","ai_use":"Zijing Xu used Codex through Lean4Human to develop and verify the arbitrary-rank lower bound. The accepted proof records Codex (GPT-6.2-sol) assembling, replaying and auditing the Lean argument. Codex (GPT-6) prepared this exposition with the official Lean4Human workflow, skills 2.21.0. Lean verifies only the formal claim."}
